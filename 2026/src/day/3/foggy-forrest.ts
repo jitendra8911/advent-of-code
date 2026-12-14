@@ -72,29 +72,25 @@ function part2(fileName: string): number {
 			}
 		}
 	}
-	for (const [key, _] of allTrees) {
-		const top = getPositionFromKey(key);
-		// right  = (r + offset,        c + size - offset)
-		//left   = (r + size - offset, c - offset)
-		//bottom = (r + size,          c + size - 2*offset)
-		for (let i = top.x + 1; i < m; i++) {
-
-			const right = { x: top.x + i, y: top.y + m - i };
-			const left = {x: top.x + m - i, y: top.y - i};
-			const bottom = {x: top.x + m, y: top.y + m - (2*i)};
-
-			const rightKey = getKey(right.x, right.y);
-			const leftKey = getKey(left.x, left.y);
-			const bottomKey = getKey(bottom.x, bottom.y);
-
-			if (allTrees.has(rightKey) && allTrees.has(leftKey) && allTrees.has(bottomKey)) {
+	const allTreesPositions = Array.from(allTrees.keys());
+	for (let i = 0; i < allTreesPositions.length; i++) {
+		for (let j = 0 ; j < allTreesPositions.length; j++) {
+			if (i === j) continue;
+			const A = getPositionFromKey(allTreesPositions[i]);
+			const B = getPositionFromKey(allTreesPositions[j]);
+			const deltaX = B.x - A.x;
+			const deltaY = B.y - A.y;
+			const C = {x: B.x - deltaY, y: B.y + deltaX};
+			const D = {x: A.x - deltaY, y: A.y + deltaX};
+			const CKey = getKey(C.x, C.y);
+			const DKey = getKey(D.x, D.y);
+			if (allTrees.has(CKey) && allTrees.has(DKey)) {
 				totalSquares++;
 			}
 		}
 	}
-
 	return totalSquares/4;
 
 }
 //console.log(part1('real-map.txt'))
-console.log(part2('test1.txt'))
+console.log(part2('real-map.txt'))
